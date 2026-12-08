@@ -1059,7 +1059,8 @@ QS.forEach(q=>{ if(!PARTS.includes(q.part)) PARTS.push(q.part); });
 const CHAPS = {};
 QS.forEach(q=>{ (CHAPS[q.part]=CHAPS[q.part]||[]).push(q.chap); });
 Object.keys(CHAPS).forEach(k=>{ CHAPS[k]=[...new Set(CHAPS[k])]; });
-const TOTAL = QS.length;
+const TOTAL0 = QS.length;
+let TOTAL = TOTAL0;
 
 /* ============ 数据存储 ============ */
 const LSKEY = 'jjs27_v1';
@@ -1621,19 +1622,22 @@ function viewData(){
 
   <div class="card">
     <h2>备份文件</h2>
-    <p class="muted" style="margin-top:0">导出成 JSON 文件保存，随时可导回，也能换设备用。</p>
+    <p class="muted" style="margin-top:0">导出练习记录与进度（不含题库），随时可导回，也能换设备用。</p>
     <div class="row">
       <button class="btn ghost" style="flex:1" onclick="exportFile()">导出备份</button>
       <button class="btn ghost" style="flex:1" onclick="document.getElementById('fileIn').click()">导入备份</button>
     </div>
+    <div id="fileBox"></div>
     <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importFile(event)">
   </div>
 
   <div class="card">
-    <h2>导入自己的题库</h2>
-    <p class="muted" style="margin-top:0">粘贴 JSON 数组即可扩充题库，字段：q（题干）、o（选项数组）、a（正确选项下标数组，从0开始）、e（解析）、c（章节）、t（s 单选 / m 多选）。</p>
-    <textarea class="ta" id="tbIn" placeholder='[{"q":"题干","o":["A","B","C","D"],"a":[0],"e":"解析","c":"我的题库","t":"s"}]'></textarea>
+    <h2>题库：导入 / 导出</h2>
+    <p class="muted" style="margin-top:0">粘贴 JSON 数组即可扩充题库。字段：q（题干）、o（选项数组）、a（正确选项下标数组，从0开始）、e（解析）、c（章节）、t（s 单选 / m 多选）；可选 p（所属部分）、h（1 表示高频考点）。</p>
+    <textarea class="ta" id="tbIn" placeholder='[{"q":"题干","o":["A","B","C","D"],"a":[0],"e":"解析","c":"我的题库","t":"s","p":"我的题库","h":0}]'></textarea>
     <button class="btn full ghost" style="margin-top:10px" onclick="importBank()">导入题库</button>
+    <button class="btn full" style="margin-top:8px" onclick="exportBank()">导出全部题库 JSON</button>
+    <div id="bankBox"></div>
     <div class="muted" style="margin-top:8px">当前题库：${TOTAL} 题${window.__extraCount?('（其中自建 '+window.__extraCount+' 题）'):''}</div>
   </div>
 
@@ -1719,11 +1723,38 @@ function mergeData(o){
 
 /* ---- 文件备份 ---- */
 function exportFile(){
-  const blob = new Blob([JSON.stringify(pack(),null,1)], {type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='经济师刷题备份_'+todayStr()+'.json';
-  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  const txt = JSON.stringify(pack(), null, 1);
+  showBox('fileBox', 'fileOut', txt, '练习记录备份');
+  try{
+    const blob = new Blob([txt], {type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='经济师刷题备份_'+todayStr()+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }catch(e){}
+}
+function exportBank(){
+  const out = QS.map(q=>({q:q.q,o:q.opts,a:q.ans,e:q.exp,c:q.chap,t:q.type,p:q.part,h:q.hf?1:0}));
+  const txt = JSON.stringify(out);
+  showBox('bankBox', 'bankOut', txt, '全部题库');
+  try{
+    const blob = new Blob([txt], {type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='经济师题库_'+TOTAL+'题.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }catch(e){}
+}
+/* 把内容显示在页面文本框里：浏览器禁用下载时也能手动复制 */
+function showBox(boxId, taId, txt, label){
+  const box = document.getElementById(boxId);
+  if(!box){ toast('导出面板未找到，请刷新页面'); return; }
+  box.innerHTML = `<div class="muted" style="margin-top:12px">${label}：${txt.length} 字符。<b>全选复制</b>下面文本框内容，粘贴到记事本另存为 .json 即可。</div>
+    <textarea class="ta" id="${taId}" style="margin-top:6px;min-height:150px;font-size:11px" readonly>${esc(txt)}</textarea>
+    <button class="btn full ghost" style="margin-top:8px" onclick="copyText(document.getElementById('${taId}').value)">一键复制</button>`;
+  box.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function importFile(ev){
   const f = ev.target.files[0]; if(!f) return;
@@ -1744,23 +1775,25 @@ function importBank(){
     let n=0;
     arr.forEach(item=>{
       if(!item.q || !Array.isArray(item.o) || !Array.isArray(item.a)) return;
+      const part = item.p || '我的题库';
+      const chap = item.c || part;
       QS.push({
         id:'x'+(window.__extraCount=(window.__extraCount||0)+1),
-        part:'我的题库',
-        chap:item.c||'我的题库',
+        part:part, chap:chap,
         type:item.t==='m'?'m':'s',
-        q:item.q, opts:item.o, ans:item.a, exp:item.e||''
+        q:item.q, opts:item.o, ans:item.a, exp:item.e||'', hf:item.h?1:0
       });
+      if(!PARTS.includes(part)){ PARTS.push(part); CHAPS[part]=[chap]; }
+      else if(!CHAPS[part].includes(chap)){ CHAPS[part].push(chap); }
       n++;
     });
-    if(!PARTS.includes('我的题库')) { PARTS.push('我的题库'); CHAPS['我的题库']=['我的题库']; }
-    else { if(!CHAPS['我的题库'].includes('我的题库')) CHAPS['我的题库'].push('我的题库'); }
+    TOTAL = QS.length;
     saveExtra(); toast('成功导入 '+n+' 题'); render();
   }catch(e){ toast('JSON 格式有误'); }
 }
 function saveExtra(){
   try{
-    const list = QS.filter(q=>q.id.startsWith('x')).map(q=>({q:q.q,o:q.opts,a:q.ans,e:q.exp,c:q.chap,t:q.type}));
+    const list = QS.filter(q=>q.id.startsWith('x')).map(q=>({q:q.q,o:q.opts,a:q.ans,e:q.exp,c:q.chap,t:q.type,p:q.part,h:q.hf?1:0}));
     localStorage.setItem(LSKEY+'_bank', JSON.stringify(list));
   }catch(e){}
 }
@@ -1768,10 +1801,12 @@ function loadExtra(){
   try{
     const list = JSON.parse(localStorage.getItem(LSKEY+'_bank')||'[]');
     list.forEach(it=>{
-      QS.push({id:'x'+(window.__extraCount=(window.__extraCount||0)+1), part:'我的题库',
-        chap:it.c||'我的题库', type:it.t==='m'?'m':'s', q:it.q, opts:it.o, ans:it.a, exp:it.e||''});
+      const part = it.p || '我的题库', chap = it.c || part;
+      QS.push({id:'x'+(window.__extraCount=(window.__extraCount||0)+1), part:part, chap:chap,
+        type:it.t==='m'?'m':'s', q:it.q, opts:it.o, ans:it.a, exp:it.e||'', hf:it.h?1:0});
+      if(!PARTS.includes(part)){ PARTS.push(part); CHAPS[part]=[chap]; }
+      else if(!CHAPS[part].includes(chap)){ CHAPS[part].push(chap); }
     });
-    if(window.__extraCount){ PARTS.push('我的题库'); CHAPS['我的题库']=['我的题库']; }
   }catch(e){}
 }
 
