@@ -1,89 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d6e63">
-<title>中级经济师 · 刷题器（离线版）</title>
-<style>
-:root{--bg:#f3f6f4;--card:#fff;--line:#e4e9e5;--ink:#182320;--sub:#6c7c74;--brand:#0d6e63;--brand-l:#e7f3f0;--ok:#15803d;--ok-l:#e8f5ec;--bad:#bf2b2b;--bad-l:#fbeaea;--warn:#c2691a;--warn-l:#fdf1e3;--r:14px}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}#app{max-width:720px;margin:0 auto;padding:0 14px 96px}.hd{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:10px;padding:14px 0 10px}.hd h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.3px}.hd .sub{font-size:12px;color:var(--sub);margin-left:auto}.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,40,30,.04)}.card h2{font-size:15px;margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:8px}.muted{color:var(--sub);font-size:13px}.row{display:flex;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{background:var(--card);border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:22px;font-weight:800}.kpi span{font-size:12px;color:var(--sub)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:11px;padding:12px 16px;font-size:15px;font-weight:600;background:var(--brand);color:#fff;cursor:pointer;font-family:inherit}.btn.ghost{background:var(--brand-l);color:var(--brand)}.btn.full{width:100%}.btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--brand-l);color:var(--brand);font-weight:600}.pill.warn{background:var(--warn-l);color:var(--warn)}.pill.bad{background:var(--bad-l);color:var(--bad)}.pill.gray{background:#eef1ef;color:#5c6b63}.bar{height:7px;border-radius:6px;background:#eaeeeb;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#14a08c,#0d6e63);border-radius:6px}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;padding:6px 0}.nav a{flex:1;text-align:center;font-size:11px;color:#8a988f;text-decoration:none;padding:4px 0;font-weight:600}.nav a.on{color:var(--brand)}.qh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.qh .idx{font-size:13px;color:var(--sub);font-weight:600}.qh .star{margin-left:auto;background:none;border:none;font-size:20px;cursor:pointer;color:#cbd5cf}.qh .star.on{color:#e0a316}.qtext{font-size:16.5px;line-height:1.7;margin:6px 0 16px;font-weight:600}.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;margin-bottom:9px;cursor:pointer;font-size:15px}.opt .k{flex:0 0 24px;height:24px;border-radius:7px;background:#f0f3f1;color:#5c6b63;display:grid;place-items:center;font-size:13px;font-weight:700}.opt.sel{border-color:var(--brand);background:var(--brand-l)}.opt.sel .k{background:var(--brand);color:#fff}.opt.right{border-color:#41a86b;background:var(--ok-l)}.opt.right .k{background:var(--ok);color:#fff}.opt.wrong{border-color:#d98a8a;background:var(--bad-l)}.opt.wrong .k{background:var(--bad);color:#fff}.opt.locked{pointer-events:none}.exp{border-left:3px solid var(--brand);background:#f7faf8;border-radius:0 10px 10px 0;padding:11px 13px;font-size:14px;color:#374842;line-height:1.7}.qfoot{display:flex;gap:10px;margin-top:14px}.qfoot .btn{flex:1}.tip{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}.chap{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0f3f1}.chap .nm{flex:1;font-size:14.5px}.chap .cnt{font-size:12px;color:var(--sub)}.sel-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#3c4c45;font-weight:600}.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}.ans-line{font-size:13.5px;margin:2px 0 8px}.ans-line .ok{color:var(--ok);font-weight:700}.ans-line .no{color:var(--bad);font-weight:700}.list-item{border-bottom:1px solid #f0f3f1;padding:12px 0}.list-item .t{font-size:14.5px;font-weight:600;margin-bottom:6px}.ta{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;font-family:ui-monospace,Menlo,monospace}.inp{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:15px}.center{text-align:center}.big{font-size:40px;font-weight:800}.mini{display:flex;align-items:flex-end;gap:6px;height:56px}.mini>div{flex:1;background:#dbe6e1;border-radius:5px 5px 0 0}.mini>div.t{background:var(--brand)}hr{border:none;border-top:1px solid #f0f3f1;margin:14px 0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>恢复原题库版</title>
 </head>
 <body>
-<div id="app"></div>
 <script>
-const RAW=[];
-
-const LSKEY='jjs27_v1';
-let S={p:{},hist:[],goal:20,examDate:'2027-11-06'};
-try{const o=JSON.parse(localStorage.getItem(LSKEY)||'null');if(o)S=o}catch(e){}
-
-let VIEW='home',QZ=null,PRM={scope:'all',part:'全部',count:20,hf:false},LAST_RESULT=null;
-
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function rec(id){return S.p[id]||(S.p[id]={s:0,r:0,w:0,last:null,ts:0,fav:false})}
-function save(){localStorage.setItem(LSKEY,JSON.stringify(S))}
-function toast(s){const d=document.createElement('div');d.textContent=s;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#182320;color:#fff;padding:10px 18px;border-radius:20px;z-index:99';document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
-
-async function loadJsonBanks(){
-  const files=['questions/economic.json','questions/hr.json'];
-  const loaded=[];
-  for(const file of files){
-    try{const res=await fetch(file,{cache:'no-store'});if(res.ok){const arr=await res.json();loaded.push({file,arr})}}catch(e){}
+(async function () {
+  const originalUrl = 'https://raw.githubusercontent.com/ruichade/HYXjingjishishuati/cf56e5f8bb80938a2fa97ae835f14e0616cba6f6/index.html';
+  try {
+    const response = await fetch(originalUrl, { cache: 'no-store' });
+    if (!response.ok) throw new Error('原版本加载失败：' + response.status);
+    const html = await response.text();
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (error) {
+    document.body.innerHTML = '<p style="font-family:sans-serif;padding:20px">原题库加载失败，请刷新重试。</p>';
   }
-  let i=0;
-  loaded.forEach(x=>x.arr.forEach(item=>{
-    if(!item.q||!Array.isArray(item.o)||!Array.isArray(item.a))return;
-    RAW.push([x.file.includes('hr')?'人力资源专业知识与实务':'经济学基础',item.c||'新增题库',item.t==='m'?'m':'s',item.q,item.o,item.a,item.e||'']);
-  }));
-  buildQuestions();
-}
-
-let QS=[],PARTS=[],CHAPS={},TOTAL=0;
-function buildQuestions(){
-  QS=RAW.map((r,i)=>({id:'q'+i,part:r[0],chap:r[1],type:r[2],q:r[3],opts:r[4],ans:r[5],exp:r[6],hf:r[7]?1:0}));
-  PARTS=[];CHAPS={};
-  QS.forEach(q=>{if(!PARTS.includes(q.part))PARTS.push(q.part);(CHAPS[q.part]=CHAPS[q.part]||[]).push(q.chap)});
-  Object.keys(CHAPS).forEach(k=>CHAPS[k]=[...new Set(CHAPS[k])]);
-  TOTAL=QS.length;
-  render();
-}
-
-function navBar(){const items=[['home','⌂','首页'],['practice','✎','练习'],['wrong','✗','错题'],['stats','◔','统计'],['data','⚙','我的']];return '<div class="nav">'+items.map(([k,ic,nm])=>`<a href="javascript:;" class="${VIEW===k?'on':''}" onclick="go('${k}')"><span>${ic}</span><br>${nm}</a>`).join('')+'</div>'}
-function go(v){VIEW=v;render();window.scrollTo(0,0)}
-function render(){const el=document.getElementById('app');let h='';if(VIEW==='home')h=viewHome();else if(VIEW==='practice')h=viewPractice();else if(VIEW==='quiz')h=viewQuiz();else if(VIEW==='result')h=viewResult();else if(VIEW==='wrong')h=viewWrong();else if(VIEW==='stats')h=viewStats();else h=viewData();el.innerHTML=h+navBar()}
-
-function viewHome(){const done=Object.values(S.p).filter(x=>x.s>0).length;const ts=Object.values(S.p).reduce((a,x)=>a+x.s,0),tr=Object.values(S.p).reduce((a,x)=>a+x.r,0);const acc=ts?Math.round(tr/ts*100):0;const wrong=QS.filter(q=>S.p[q.id]&&S.p[q.id].last===0).length;return `<div class="hd"><h1>中级经济师 · 刷题</h1><span class="sub">题库 ${TOTAL} 题</span></div><div class="grid3"><div class="kpi"><b>${done}</b><span>已练题数</span></div><div class="kpi"><b>${acc}%</b><span>累计正确率</span></div><div class="kpi"><b>${wrong}</b><span>错题数</span></div></div><div class="card"><h2>开始练习</h2><button class="btn full" onclick="go('practice')">进入练习设置</button></div>`}
-
-function viewPractice(){const scopes=[['all','全部题库',TOTAL],['wrong','错题本',QS.filter(q=>S.p[q.id]&&S.p[q.id].last===0).length],['fav','收藏',QS.filter(q=>S.p[q.id]&&S.p[q.id].fav).length]];const pool=buildPool();return `<div class="hd"><h1>练习设置</h1></div><div class="card"><h2>题库范围</h2><div class="sel-row">${scopes.map(x=>`<button class="chip ${PRM.scope===x[0]?'on':''}" onclick="setScope('${x[0]}')">${x[1]} ${x[2]}</button>`).join('')}</div></div><div class="card"><h2>题量</h2><div class="sel-row">${[10,20,30,50].map(n=>`<button class="chip ${PRM.count===n?'on':''}" onclick="setCount(${n})">${n}题</button>`).join('')}</div></div><button class="btn full" ${pool.length?'':'disabled'} onclick="startPractice()">开始（最多 ${Math.min(PRM.count,pool.length)} 题）</button>`}
-function setScope(k){PRM.scope=k;render()}function setCount(n){PRM.count=n;render()}
-function buildPool(){let p=QS.slice();if(PRM.scope==='wrong')p=p.filter(q=>S.p[q.id]&&S.p[q.id].last===0);if(PRM.scope==='fav')p=p.filter(q=>S.p[q.id]&&S.p[q.id].fav);return p}
-
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startPractice(){const pool=buildPool();if(!pool.length)return toast('没有符合条件的题目');QZ={ids:shuffle(pool).slice(0,PRM.count).map(q=>q.id),i:0,picks:{},judged:{},mode:'practice',start:Date.now()};go('quiz')}
-
-function viewQuiz(){if(!QZ)return viewHome();const q=QS.find(x=>x.id===QZ.ids[QZ.i]);if(!q)return viewHome();const picked=QZ.picks[q.id]||[],judged=!!QZ.judged[q.id],multi=q.type==='m';const opts=q.opts.map((o,i)=>{let cls='opt';if(judged){cls+=' locked';if(q.ans.includes(i))cls+=' right';else if(picked.includes(i))cls+=' wrong'}else if(picked.includes(i))cls+=' sel';return `<div class="${cls}" onclick="pick(${i})"><div class="k">${'ABCDEFG'[i]}</div><div>${esc(o)}</div></div>`}).join('');let ans='';if(judged){const ok=picked.length&&picked.every(x=>q.ans.includes(x))&&picked.length===q.ans.length;ans=`<div class="ans-line">正确答案：<span class="ans ok">${q.ans.map(i=>'ABCDEFG'[i]).join('')}</span>　你的答案：<span class="ans ${ok?'ok':'no'}">${picked.length?picked.map(i=>'ABCDEFG'[i]).join(''):'未答'}</span></div><div class="exp">${esc(q.exp||'暂无解析')}</div>`}return `<div class="hd"><h1>练习</h1><span class="sub">${QZ.i+1}/${QZ.ids.length}</span></div><div class="card"><div class="qh"><span class="pill ${multi?'warn':''}">${multi?'多选题':'单选题'}</span><span class="idx">${esc(q.chap)}</span></div><div class="qtext">${esc(q.q)}</div>${opts}${ans}${multi&&!judged?`<button class="btn full" onclick="judge()">提交本题</button>`:''}<div class="qfoot"><button class="btn ghost" onclick="prevQ()" ${QZ.i===0?'disabled':''}>上一题</button><button class="btn" onclick="nextQ()">${QZ.i===QZ.ids.length-1?'结束':'下一题'}</button></div></div>`}
-const LET='ABCDEFG';
-function pick(i){const q=QS.find(x=>x.id===QZ.ids[QZ.i]);if(QZ.judged[q.id])return;if(q.type==='s'){QZ.picks[q.id]=[i];judge()}else{const cur=QZ.picks[q.id]||[];QZ.picks[q.id]=cur.includes(i)?cur.filter(x=>x!==i):cur.concat(i).sort();render()}}
-function judge(){const q=QS.find(x=>x.id===QZ.ids[QZ.i]),p=QZ.picks[q.id]||[];if(!p.length)return toast('请先选择答案');if(QZ.judged[q.id])return;QZ.judged[q.id]=true;const ok=p.length===q.ans.length&&p.every(x=>q.ans.includes(x));const r=rec(q.id);r.s++;r.r+=ok?1:0;r.w+=ok?0:1;r.last=ok?1:0;r.d=todayStr();save();render()}
-function prevQ(){if(QZ.i>0){QZ.i--;render()}}function nextQ(){if(QZ.i<QZ.ids.length-1){QZ.i++;render()}else finish()}
-
-function finish(){let right=0,full=0,score=0,details=[];QZ.ids.forEach(id=>{const q=QS.find(x=>x.id===id),p=QZ.picks[id]||[],ok=p.length===q.ans.length&&p.every(x=>q.ans.includes(x));let pts=0;if(q.type==='s'){full++;if(ok){pts=1;right++}}else{full+=2;if(ok){pts=2;right++}}score+=pts;details.push({q,p,ok,pts})});LAST_RESULT={details,score,full,right,n:QZ.ids.length,mode:'practice'};S.hist=S.hist||[];S.hist.unshift({ts:Date.now(),score,full,right,n:QZ.ids.length,mode:'practice'});save();QZ=null;go('result')}
-
-function viewResult(){if(!LAST_RESULT)return viewHome();const R=LAST_RESULT,rate=R.full?Math.round(R.score/R.full*100):0,list=R.details.filter(d=>!d.ok).map(d=>`<div class="list-item"><div class="t">${esc(d.q.q)}</div><div class="muted">正确答案：${d.q.ans.map(i=>LET[i]).join('')}　解析：${esc(d.q.exp||'')}</div></div>`).join('');return `<div class="hd"><h1>练习结果</h1></div><div class="card center"><div class="big">${R.score}/${R.full}</div><div class="muted">得分率 ${rate}%　答对 ${R.right} 题</div></div><div class="card"><h2>错题回顾</h2>${list||'<div class="center muted">全部正确</div>'}</div><button class="btn full" onclick="go('practice')">继续练习</button>`}
-
-function viewWrong(){const ws=QS.filter(q=>S.p[q.id]&&S.p[q.id].last===0);const list=ws.map(q=>`<div class="list-item"><div class="t">${esc(q.q)}</div><div class="muted">正确：${q.ans.map(i=>LET[i]).join('')}</div><div class="exp">${esc(q.exp||'')}</div></div>`).join('')||'<div class="center muted">暂无错题</div>';return `<div class="hd"><h1>错题本</h1><span class="sub">${ws.length}题</span></div><div class="card">${list}</div>`}
-function viewStats(){const total=Object.values(S.p).reduce((a,x)=>a+x.s,0),right=Object.values(S.p).reduce((a,x)=>a+x.r,0);return `<div class="hd"><h1>统计</h1></div><div class="grid3"><div class="kpi"><b>${total}</b><span>答题数</span></div><div class="kpi"><b>${total?Math.round(right/total*100):0}%</b><span>正确率</span></div><div class="kpi"><b>${S.hist.length}</b><span>练习次数</span></div></div>`}
-
-function viewData(){return `<div class="hd"><h1>我的数据</h1></div><div class="card"><h2>题库状态</h2><div class="muted">已加载题目：${TOTAL}</div></div><div class="card"><h2>导入题库JSON</h2><textarea class="ta" id="tbIn" placeholder='[{"q":"题干","o":["A","B","C","D"],"a":[0],"e":"解析","c":"章节","t":"s"}]'></textarea><button class="btn full" style="margin-top:10px" onclick="importBank()">导入题库</button></div><div class="card"><h2>备份进度</h2><button class="btn full" onclick="exportFile()">导出当前进度</button></div>`}
-
-function importBank(){const v=document.getElementById('tbIn').value.trim();try{const arr=JSON.parse(v);if(!Array.isArray(arr))throw 0;let n=0;arr.forEach(item=>{if(!item.q||!Array.isArray(item.o)||!Array.isArray(item.a))return;RAW.push(['我的题库',item.c||'新增题库',item.t==='m'?'m':'s',item.q,item.o,item.a,item.e||'']);n++});buildQuestions();toast('成功导入 '+n+'题')}catch(e){toast('JSON格式有误')}}
-
-function exportFile(){const blob=new Blob([JSON.stringify({p:S.p,hist:S.hist,goal:S.goal,examDate:S.examDate},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='经济师刷题备份.json';a.click()}
-
-async function boot(){await loadJsonBanks()}
-boot();
+})();
 </script>
 </body>
 </html>
